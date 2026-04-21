@@ -1,0 +1,200 @@
+/* style.css - Styling for the crop recommendation website */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    background: #2e7d32;
+    color: white;
+    padding: 30px 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.header h1 { font-size: 2rem; margin-bottom: 6px; }
+.header h2 { font-size: 1.2rem; font-weight: 400; margin-bottom: 8px; }
+.header p  { font-size: 0.95rem; opacity: 0.85; }
+
+/* Form Card */
+.form-card {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+}
+
+.form-card h3 {
+    color: #2e7d32;
+    font-size: 1.05rem;
+    margin: 20px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e8f5e9;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.form-grid-single {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input {
+    padding: 10px 14px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+}
+
+.form-group small {
+    font-size: 0.78rem;
+    color: #777;
+}
+
+/* Submit Button */
+.submit-btn {
+    display: block;
+    width: 100%;
+    margin-top: 28px;
+    padding: 16px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.submit-btn:hover { background: #1b5e20; }
+
+/* Error box */
+.error-box {
+    background: #ffebee;
+    border: 1px solid #ef9a9a;
+    color: #c62828;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+/* Result Card */
+.result-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    border-top: 6px solid #2e7d32;
+    text-align: center;
+}
+
+.crop-emoji { font-size: 3rem; }
+.result-card h2 { font-size: 1.6rem; color: #1b5e20; margin: 12px 0 6px; }
+.telugu-name { font-size: 1.3rem; color: #388e3c; margin-bottom: 14px; }
+.crop-description { font-size: 1rem; color: #444; margin: 12px 0; }
+
+.tips-box {
+    background: #f1f8e9;
+    border-left: 4px solid #8bc34a;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 16px;
+    text-align: left;
+}
+
+.tips-box h4 { color: #558b2f; margin-bottom: 8px; }
+.tips-box p  { color: #444; font-size: 0.95rem; }
+
+/* Summary Card */
+.summary-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+
+.summary-card h3 { color: #2e7d32; margin-bottom: 16px; }
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.summary-item {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+}
+
+.summary-item span { display: block; font-size: 0.8rem; color: #777; margin-bottom: 4px; }
+.summary-item strong { font-size: 1rem; color: #222; }
+
+/* Buttons */
+.button-row { text-align: center; margin-bottom: 20px; }
+
+.back-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #2e7d32;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.back-btn:hover { background: #1b5e20; }
+
+/* Footer */
+.footer {
+    text-align: center;
+    color: #555;
+    font-size: 0.85rem;
+    padding: 16px 0;
+}

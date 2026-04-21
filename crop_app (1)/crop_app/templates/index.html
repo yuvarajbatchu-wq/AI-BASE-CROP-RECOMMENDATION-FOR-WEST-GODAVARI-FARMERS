@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation - West Godavari</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🌾 పంట సిఫారసు వ్యవస్థ</h1>
+        <h2>AI Crop Recommendation for West Godavari Farmers</h2>
+        <p>Enter your soil and weather details to get the best crop suggestion</p>
+    </div>
+
+    <!-- Error message (shown only if there is an error) -->
+    {% if error %}
+    <div class="error-box">
+        ⚠️ {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- Input Form -->
+    <form action="/predict" method="POST" class="form-card">
+
+        <h3>🧪 Soil Nutrients (మట్టి పోషకాలు)</h3>
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Nitrogen (N) - నత్రజని</label>
+                <input type="number" name="N" placeholder="e.g. 80" min="0" max="200" required>
+                <small>Ratio of Nitrogen in soil (kg/ha)</small>
+            </div>
+
+            <div class="form-group">
+                <label>Phosphorus (P) - భాస్వరం</label>
+                <input type="number" name="P" placeholder="e.g. 45" min="0" max="200" required>
+                <small>Ratio of Phosphorus in soil (kg/ha)</small>
+            </div>
+
+            <div class="form-group">
+                <label>Potassium (K) - పొటాషియం</label>
+                <input type="number" name="K" placeholder="e.g. 42" min="0" max="200" required>
+                <small>Ratio of Potassium in soil (kg/ha)</small>
+            </div>
+
+        </div>
+
+        <h3>🌡️ Climate Conditions (వాతావరణ పరిస్థితులు)</h3>
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Temperature (°C) - ఉష్ణోగ్రత</label>
+                <input type="number" name="temperature" placeholder="e.g. 25" min="0" max="50" step="0.1" required>
+                <small>Average temperature in your area</small>
+            </div>
+
+            <div class="form-group">
+                <label>Humidity (%) - తేమ</label>
+                <input type="number" name="humidity" placeholder="e.g. 80" min="0" max="100" step="0.1" required>
+                <small>Relative humidity percentage</small>
+            </div>
+
+            <div class="form-group">
+                <label>Rainfall (mm) - వర్షపాతం</label>
+                <input type="number" name="rainfall" placeholder="e.g. 200" min="0" max="500" step="0.1" required>
+                <small>Average annual rainfall in mm</small>
+            </div>
+
+        </div>
+
+        <h3>🌱 Soil Properties (మట్టి లక్షణాలు)</h3>
+        <div class="form-grid-single">
+
+            <div class="form-group">
+                <label>Soil pH - మట్టి పిహెచ్</label>
+                <input type="number" name="ph" placeholder="e.g. 6.5" min="0" max="14" step="0.1" required>
+                <small>pH value of your soil (usually between 5.5 and 8)</small>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            🌿 Get Crop Recommendation | పంట సిఫారసు పొందండి
+        </button>
+
+    </form>
+
+    <div class="footer">
+        <p>Developed for West Godavari Farmers | పశ్చిమ గోదావరి రైతుల కోసం</p>
+    </div>
+
+</div>
+
+</body>
+</html>

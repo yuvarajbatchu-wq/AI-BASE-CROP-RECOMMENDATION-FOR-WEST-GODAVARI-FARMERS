@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendation Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🌾 పంట సిఫారసు ఫలితం</h1>
+        <h2>Crop Recommendation Result</h2>
+    </div>
+
+    <!-- Result Card -->
+    <div class="result-card">
+        <div class="crop-name">
+            <span class="crop-emoji">🌱</span>
+            <h2>Recommended Crop: <strong>{{ crop | upper }}</strong></h2>
+            {% if telugu %}
+            <h3 class="telugu-name">{{ telugu }}</h3>
+            {% endif %}
+        </div>
+
+        <div class="crop-description">
+            <p>{{ description }}</p>
+        </div>
+
+        <div class="tips-box">
+            <h4>💡 Farming Tips (సాగు చిట్కాలు)</h4>
+            <p>{{ tips }}</p>
+        </div>
+    </div>
+
+    <!-- Input Summary -->
+    <div class="summary-card">
+        <h3>📋 Your Input Summary (మీరు నమోదు చేసిన వివరాలు)</h3>
+        <div class="summary-grid">
+            <div class="summary-item"><span>Nitrogen (N)</span><strong>{{ N }} kg/ha</strong></div>
+            <div class="summary-item"><span>Phosphorus (P)</span><strong>{{ P }} kg/ha</strong></div>
+            <div class="summary-item"><span>Potassium (K)</span><strong>{{ K }} kg/ha</strong></div>
+            <div class="summary-item"><span>Temperature</span><strong>{{ temperature }}°C</strong></div>
+            <div class="summary-item"><span>Humidity</span><strong>{{ humidity }}%</strong></div>
+            <div class="summary-item"><span>Rainfall</span><strong>{{ rainfall }} mm</strong></div>
+            <div class="summary-item"><span>Soil pH</span><strong>{{ ph }}</strong></div>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-row">
+        <a href="/" class="back-btn">← Try Again | మళ్ళీ ప్రయత్నించండి</a>
+    </div>
+
+    <div class="footer">
+        <p>Developed for West Godavari Farmers | పశ్చిమ గోదావరి రైతుల కోసం</p>
+    </div>
+
+</div>
+
+</body>
+</html>
